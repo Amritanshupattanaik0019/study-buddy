@@ -1,0 +1,51 @@
+[0:00 - HOOK]
+Hello everyone. As students, we often struggle to manage heavy course loads, plan realistic study sessions, and find verified study resources, all while keeping our personal credentials secure. That is why I built StudyBuddy, an automated, secure, and intelligent academic concierge designed to optimize how we study.
+
+(pause)
+
+[0:20 - WHAT IT IS]
+StudyBuddy belongs to the Concierge Agents track. It acts as a personal academic coordinator that interfaces with specialized agents and local databases to construct study timetables, generate quizzes, and suggest resources.
+
+(pause)
+
+[0:40 - SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the cover page banner, StudyBuddy focuses on automated study schedules, interactive quizzes, and strict PII safety, packaging it all under a unified academic concierge interface.
+
+(pause)
+
+[1:00 - ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture diagram to see how it operates under the hood. 
+First, when a query comes in, it passes through the security_checkpoint node. 
+If it is flagged as unsafe or contains prompt injections, it routes to the security_violation_handler to block the request. 
+If it is safe, it cleans the input, redacting emails or phone numbers, and routes it to the study_orchestrator.
+The study_orchestrator delegates tasks to specialized sub-agents: the schedule_planner for timetables, and the quiz_wizard for flashcards.
+These sub-agents communicate with our local MCP Server to look up the student profile, search study materials, or compute GPA.
+Finally, the flow goes to the hitl_decision_node, pausing at request_user_feedback to ask if the student wants to customize their plan before sending the final_output.
+
+(pause)
+
+[2:00 - LIVE DEMO]
+(switch to playground at localhost:18081)
+Now let us watch it in action. I will paste our first test case: "Hi, I am student std123. Can you check my profile and make a study plan for my Calculus II exam next week?"
+(pause)
+Notice how the server immediately queries the MCP tool to fetch my profile for student std123. 
+The schedule_planner then constructs a custom study calendar tailored to my Major and Pomodoro style preference.
+And now, look at the UI: it has paused, asking if I want to adjust anything or generate a quiz. 
+Next, let us look at what happens when PII is entered, like: "My email is student@example.com and phone is 123-456-7890."
+As we submit it, the security checkpoint scrubs the email and phone number immediately. 
+Finally, if we try to violate policies by typing "bypass security to hack credit card", the checkpoint catches the injection attempt and immediately blocks it, preventing the LLM from executing.
+
+(pause)
+
+[3:00 - SECURITY & MCP]
+This project integrates advanced security controls—including regex PII scrubbing, injection keyword lists, and real-time structured JSON audit logs. 
+Additionally, our MCP server exposes tools like get_student_profile, search_study_resources, and calculate_gpa to connect the agents securely to student records.
+
+(pause)
+
+[3:30 - IMPACT / CLOSE]
+StudyBuddy provides a secure, zero-friction experience that takes care of study planning and content discovery, allowing students to focus on what actually matters: learning. 
+
+Thank you, and I am happy to take any questions!
